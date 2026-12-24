@@ -1,5 +1,5 @@
 /* Offline support. Bump VERSION when you change the game files. */
-var VERSION = 'v1';
+var VERSION = 'v2';
 var SHELL = 'gta-shell-' + VERSION;
 var PHOTOS = 'gta-photos';
 var FILES = ['./', 'index.html', 'style.css', 'game.js', 'airports.js', 'manifest.webmanifest', 'icons/icon-192.png'];

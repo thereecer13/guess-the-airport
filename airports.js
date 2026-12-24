@@ -43,6 +43,28 @@ window.AIRPORTS = [
     ]
   },
   {
+    code: "SAN",
+    name: "San Diego International Airport",
+    city: "San Diego, California, USA",
+    region: "North America",
+    fact: "It is the busiest single-runway airport in the United States. The Spirit of St. Louis was built next door for Charles Lindbergh's 1927 flight across the Atlantic, and the landing approach skims past the downtown skyscrapers.",
+    photos: [
+      { file: "photos/SAN-1.jpg", kind: "Aircraft display",
+        credit: "Billy Hathorn (cropped)", license: "CC BY-SA 3.0",
+        source: "https://commons.wikimedia.org/wiki/File:Spirit_of_St._Louis_at_San_Diego_Airport_DSCN0022.JPG",
+        shows: "English: I took photo with Nikon camera of the Spirit of St. Louis plane at the San Diego Airport.",
+        note: "Cropped at the bottom to remove a sign with the airport authority name." },
+      { file: "photos/SAN-2.jpg", kind: "Airfield view",
+        credit: "Moshimoxh", license: "CC BY-SA 4.0",
+        source: "https://commons.wikimedia.org/wiki/File:KSAN.jpg",
+        shows: "English: KSAN" },
+      { file: "photos/SAN-3.jpg", kind: "Final approach",
+        credit: "Steve Jurvetson", license: "CC BY 2.0",
+        source: "https://commons.wikimedia.org/wiki/File:San_Diego_Final_Approach.jpg",
+        shows: "English: Aircraft on final approach past Downtown San Diego, San Diego International Airport, San Diego, CA, USA." },
+    ]
+  },
+  {
     code: "ANC",
     name: "Ted Stevens Anchorage International Airport",
     city: "Anchorage, Alaska, USA",
