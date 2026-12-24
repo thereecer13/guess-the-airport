@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guess the Airport</title>
+<meta name="theme-color" content="#0b1118">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Airports">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- Start screen -->
+  <section id="screen-start" class="screen">
+    <div class="board title-board" aria-label="Guess the Airport">
+      <div class="flaps" data-text="GUESS THE"></div>
+      <div class="flaps" data-text="AIRPORT"></div>
+    </div>
+    <p class="plane" aria-hidden="true">✈</p>
+    <p class="lead">One photo. Four airports.<br>Where in the world are you?</p>
+    <button id="btn-start" class="btn btn-go">Start flight</button>
+    <div class="board stats-board">
+      <div class="row"><span>BEST SCORE</span><b id="best-score">–</b></div>
+      <div class="row"><span>BEST STREAK</span><b id="best-streak">–</b></div>
+      <div class="row"><span>GAMES FLOWN</span><b id="games-played">0</b></div>
+    </div>
+    <details class="how">
+      <summary>How to play</summary>
+      <ul>
+        <li>Each flight has 5 rounds.</li>
+        <li>Guess from the first photo for <b>3 points</b>.</li>
+        <li>Stuck? Show a second photo (<b>2 points</b>) or a third (<b>1 point</b>).</li>
+        <li>Tap a photo to see it bigger.</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- Round screen -->
+  <section id="screen-round" class="screen" hidden>
+    <div class="board hud">
+      <div><span>ROUND</span><b id="hud-round">1/5</b></div>
+      <div><span>SCORE</span><b id="hud-score">0</b></div>
+      <div><span>STREAK</span><b id="hud-streak">0</b></div>
+    </div>
+
+    <div class="photo-wrap">
+      <img id="photo" alt="Mystery airport photo">
+      <span id="photo-kind" class="tag"></span>
+      <span id="photo-count" class="tag tag-right"></span>
+    </div>
+    <div id="thumbs" class="thumbs"></div>
+
+    <div id="question">
+      <button id="btn-hint" class="btn btn-hint"></button>
+      <p class="worth">This answer is worth <b id="worth">3</b> <span id="worth-word">points</span></p>
+      <div id="choices" class="choices"></div>
+    </div>
+
+    <div id="answer" hidden>
+      <div id="verdict" class="verdict"></div>
+      <div class="board reveal">
+        <div class="reveal-code" id="rev-code"></div>
+        <div class="reveal-name" id="rev-name"></div>
+        <div class="reveal-city" id="rev-city"></div>
+      </div>
+      <p class="fact"><b>Did you know?</b> <span id="rev-fact"></span></p>
+      <button id="btn-next" class="btn btn-go">Next round</button>
+      <div class="credits">
+        <h3>Photo credits</h3>
+        <ol id="rev-credits"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- End screen -->
+  <section id="screen-end" class="screen" hidden>
+    <div class="board title-board">
+      <div class="flaps" data-text="ARRIVED"></div>
+    </div>
+    <p class="final"><b id="end-score">0</b><span> / 15 points</span></p>
+    <p class="lead" id="end-msg"></p>
+    <div class="board stats-board">
+      <div class="row"><span>CORRECT</span><b id="end-correct">0/5</b></div>
+      <div class="row"><span>STREAK NOW</span><b id="end-streak">0</b></div>
+      <div class="row"><span>BEST SCORE</span><b id="end-best">0</b></div>
+    </div>
+    <ul id="end-list" class="end-list"></ul>
+    <button id="btn-again" class="btn btn-go">Fly again</button>
+  </section>
+
+</main>
+
+<div id="zoom" class="zoom" hidden><img id="zoom-img" alt="Photo, enlarged"><span>Tap to close</span></div>
+
+<script src="airports.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
