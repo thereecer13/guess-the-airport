@@ -20,7 +20,8 @@ A photo quiz for phones. One photo, four airports, five rounds.
 3. List a runway or aerial view first and the biggest giveaway last. An airport can have 1, 2 or 3 photos.
 4. Make sure the airport's name or code cannot be read in the picture.
 5. Open `review.html` to check it, then play a round.
-6. In `sw.js`, change `VERSION = 'v1'` to `'v2'` (and so on) so phones pick up the new files.
+6. Never reuse a photo's file name for a different picture. Phones keep saved copies by file name, so give a new picture a new name.
+7. In `sw.js`, change `VERSION = 'v1'` to `'v2'` (and so on) so phones pick up the new files.
 
 ## Scoring
 

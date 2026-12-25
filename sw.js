@@ -1,7 +1,7 @@
 /* Offline support. Bump VERSION when you change the game files. */
-var VERSION = 'v3';
+var VERSION = 'v4';
 var SHELL = 'gta-shell-' + VERSION;
-var PHOTOS = 'gta-photos';
+var PHOTOS = 'gta-photos-2';
 var FILES = ['./', 'index.html', 'style.css', 'game.js', 'airports.js', 'manifest.webmanifest', 'icons/icon-192.png'];
 
 self.addEventListener('install', function (e) {
