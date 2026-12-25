@@ -150,3 +150,10 @@ body {
 .try-again { margin: 12px 0; text-align: center; font-size: 20px; font-weight: 700; color: var(--red); background: var(--tile); border-radius: 8px; padding: 12px 14px; }
 .try-again.shake { animation: shake .35s; }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+/* How to play, always shown */
+div.how { margin-top: 22px; background: var(--tile); border-radius: 10px; padding: 14px 18px; }
+div.how h2 { margin: 0 0 8px; font-size: 20px; color: var(--amber); }
+div.how ul { margin: 0; padding-left: 22px; font-size: 19px; line-height: 1.45; }
+div.how li { margin: 6px 0; }
+.btn-quiet { background: transparent; color: var(--dim); border: 2px solid var(--line); }

@@ -2,9 +2,9 @@
 (function () {
   'use strict';
 
-  var ROUNDS = 5;
   var STORE = 'guess-the-airport-v1';
   var ALL = (window.AIRPORTS || []).filter(function (a) { return a.photos && a.photos.length; });
+  var TOTAL = ALL.length; // one flight goes through every airport once
 
   var $ = function (id) { return document.getElementById(id); };
   var save = load();
@@ -43,21 +43,17 @@
   }
 
   function renderStart() {
+    $('how-total').textContent = TOTAL;
+    $('btn-start').textContent = remaining().length < TOTAL ? 'Continue flight' : 'Start flight';
     flaps();
     show('start');
   }
 
-  /* Pick 5 airports, preferring ones he has not seen lately. */
-  function pickAirports() {
+  /* Airports he has not done yet, in random order. Progress is saved, so he can stop and come back. */
+  function remaining() {
     var codes = ALL.map(function (a) { return a.code; });
     save.seen = save.seen.filter(function (c) { return codes.indexOf(c) >= 0; });
-    var fresh = shuffle(ALL.filter(function (a) { return save.seen.indexOf(a.code) < 0; }));
-    if (fresh.length < ROUNDS) {
-      save.seen = [];
-      var have = fresh.map(function (a) { return a.code; });
-      fresh = fresh.concat(shuffle(ALL.filter(function (a) { return have.indexOf(a.code) < 0; })));
-    }
-    return fresh.slice(0, ROUNDS);
+    return shuffle(ALL.filter(function (a) { return save.seen.indexOf(a.code) < 0; }));
   }
 
   /* 3 wrong answers: two from the same region where possible, so it is not too easy. */
@@ -69,9 +65,17 @@
   }
 
   function startGame() {
-    game = { list: pickAirports(), i: 0, log: [] };
+    var list = remaining();
+    if (!list.length) { endGame(); return; }
+    game = { list: list, i: 0 };
     startRound();
     show('round');
+  }
+
+  function startOver() {
+    save.seen = [];
+    persist();
+    startGame();
   }
 
   function startRound() {
@@ -80,7 +84,7 @@
     game.round = { airport: a, photos: a.photos.slice(0, 3), shown: 1, view: 0, done: false };
     $('question').hidden = false;
     $('answer').hidden = true;
-    $('hud-round').textContent = (game.i + 1) + ' of ' + ROUNDS;
+    $('hud-round').textContent = (save.seen.length + 1) + ' of ' + TOTAL;
     $('try-again').hidden = true;
 
     var box = $('choices');
@@ -160,7 +164,6 @@
     r.done = true;
     if (save.seen.indexOf(a.code) < 0) save.seen.push(a.code);
     persist();
-    game.log.push({ airport: a });
 
     var v = $('verdict');
     v.className = 'verdict good';
@@ -187,7 +190,7 @@
       ol.appendChild(li);
     });
 
-    $('btn-next').textContent = game.i + 1 < ROUNDS ? 'Next airport' : 'Finish';
+    $('btn-next').textContent = game.i + 1 < game.list.length ? 'Next airport' : 'Finish';
     $('question').hidden = true;
     $('answer').hidden = false;
     $('verdict').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -195,18 +198,20 @@
 
   function next() {
     game.i++;
-    if (game.i < ROUNDS) startRound(); else endGame();
+    if (game.i < game.list.length) startRound(); else endGame();
   }
 
   function endGame() {
     var ul = $('end-list');
     ul.innerHTML = '';
-    game.log.forEach(function (g) {
+    save.seen.forEach(function (code) {
+      var ap = ALL.filter(function (x) { return x.code === code; })[0];
+      if (!ap) return;
       var li = document.createElement('li');
       var m = document.createElement('span');
       m.className = 'ok'; m.textContent = '✔';
       var n = document.createElement('span');
-      n.textContent = g.airport.code + ' · ' + g.airport.name;
+      n.textContent = ap.code + ' · ' + ap.name;
       li.appendChild(m); li.appendChild(n);
       ul.appendChild(li);
     });
@@ -215,7 +220,7 @@
   }
 
   $('btn-start').onclick = startGame;
-  $('btn-again').onclick = startGame;
+  $('btn-again').onclick = startOver;
   $('btn-hint').onclick = hint;
   $('btn-next').onclick = next;
   $('photo').onclick = function () { $('zoom-img').src = $('photo').src; $('zoom').hidden = false; };

@@ -25,8 +25,8 @@ A photo quiz for phones. One photo, four airports, five rounds.
 
 ## How it plays
 
-There is no score. Each flight shows 5 airports. A wrong guess is crossed out and he keeps guessing until he gets it. He can show a second and third photo at any time.
+There is no score. One flight goes through every airport once, in random order. Progress is saved on the phone, so he can stop and continue later. A wrong guess is crossed out and he keeps guessing until he gets it. He can show a second and third photo at any time.
 
 ## Photo credits
 
-All photos come from Wikimedia Commons under free licences (Creative Commons or public domain). Each photo's author, licence and source link is in `airports.js` and is shown in the game after each answer and on `review.html`. Photos were resized; no other changes were made.
+All photos come from Wikimedia Commons under free licences (Creative Commons or public domain). Each photo's author, licence and source link is in `airports.js` and is shown in the game after each answer and on `review.html`. Photos were resized, and a few were cropped (noted on `review.html`).
