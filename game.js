@@ -80,7 +80,7 @@
 
   function startRound() {
     var a = game.list[game.i];
-    // Photos are shown in the order they are listed in airports.js: hardest first.
+    // Photos are shown in the order they are listed in airports.js: runway or aerial view first.
     game.round = { airport: a, photos: a.photos.slice(0, 3), shown: 1, view: 0, done: false };
     $('question').hidden = false;
     $('answer').hidden = true;
