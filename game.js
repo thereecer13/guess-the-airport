@@ -3,7 +3,6 @@
   'use strict';
 
   var ROUNDS = 5;
-  var POINTS = [3, 2, 1]; // points for answering with 1, 2 or 3 photos shown
   var STORE = 'guess-the-airport-v1';
   var ALL = (window.AIRPORTS || []).filter(function (a) { return a.photos && a.photos.length; });
 
@@ -12,8 +11,8 @@
   var game = null;
 
   function load() {
-    try { return Object.assign({ best: 0, bestStreak: 0, streak: 0, games: 0, seen: [] }, JSON.parse(localStorage.getItem(STORE)) || {}); }
-    catch (e) { return { best: 0, bestStreak: 0, streak: 0, games: 0, seen: [] }; }
+    try { return Object.assign({ seen: [] }, JSON.parse(localStorage.getItem(STORE)) || {}); }
+    catch (e) { return { seen: [] }; }
   }
   function persist() { try { localStorage.setItem(STORE, JSON.stringify(save)); } catch (e) {} }
 
@@ -44,9 +43,6 @@
   }
 
   function renderStart() {
-    $('best-score').textContent = save.games ? save.best + '/15' : '–';
-    $('best-streak').textContent = save.games ? save.bestStreak : '–';
-    $('games-played').textContent = save.games;
     flaps();
     show('start');
   }
@@ -73,7 +69,7 @@
   }
 
   function startGame() {
-    game = { list: pickAirports(), i: 0, score: 0, correct: 0, log: [] };
+    game = { list: pickAirports(), i: 0, log: [] };
     startRound();
     show('round');
   }
@@ -84,9 +80,8 @@
     game.round = { airport: a, photos: a.photos.slice(0, 3), shown: 1, view: 0, done: false };
     $('question').hidden = false;
     $('answer').hidden = true;
-    $('hud-round').textContent = (game.i + 1) + '/' + ROUNDS;
-    $('hud-score').textContent = game.score;
-    $('hud-streak').textContent = save.streak;
+    $('hud-round').textContent = (game.i + 1) + ' of ' + ROUNDS;
+    $('try-again').hidden = true;
 
     var box = $('choices');
     box.innerHTML = '';
@@ -129,13 +124,9 @@
 
     var left = r.photos.length - r.shown;
     var hint = $('btn-hint');
-    var worth = POINTS[r.shown - 1];
-    $('worth').textContent = worth;
-    $('worth-word').textContent = worth === 1 ? 'point' : 'points';
     if (left > 0) {
-      var next = POINTS[r.shown];
       hint.disabled = false;
-      hint.textContent = 'Show another photo (worth ' + next + ')';
+      hint.textContent = 'Show another photo';
     } else {
       hint.disabled = true;
       hint.textContent = 'No more photos';
@@ -153,36 +144,31 @@
   function answer(code, btn) {
     var r = game.round;
     if (r.done) return;
-    r.done = true;
     var a = r.airport;
-    var right = code === a.code;
-    var pts = right ? POINTS[r.shown - 1] : 0;
 
-    game.score += pts;
-    if (right) { game.correct++; save.streak++; } else { save.streak = 0; }
-    if (save.streak > save.bestStreak) save.bestStreak = save.streak;
+    // Wrong guess: cross it out and let him keep guessing.
+    if (code !== a.code) {
+      btn.disabled = true;
+      btn.classList.add('wrong');
+      var t = $('try-again');
+      t.textContent = '✘ Not ' + code + '. Have another guess.';
+      t.hidden = false;
+      t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake');
+      return;
+    }
+
+    r.done = true;
     if (save.seen.indexOf(a.code) < 0) save.seen.push(a.code);
     persist();
-    game.log.push({ airport: a, right: right, pts: pts });
-
-    document.querySelectorAll('.choice').forEach(function (b) {
-      b.disabled = true;
-      if (b.dataset.code === a.code) b.classList.add('right');
-    });
-    if (!right) btn.classList.add('wrong');
-
-    $('hud-score').textContent = game.score;
-    $('hud-streak').textContent = save.streak;
-    if (right) bump($('hud-score'));
+    game.log.push({ airport: a });
 
     var v = $('verdict');
-    v.className = 'verdict ' + (right ? 'good' : 'bad');
-    v.textContent = right ? '✔ Correct! +' + pts + (pts === 1 ? ' point' : ' points') : '✘ Not ' + code + ' this time';
+    v.className = 'verdict good';
+    v.textContent = '✔ Correct!';
 
     $('rev-code').textContent = a.code;
     $('rev-name').textContent = a.name;
     $('rev-city').textContent = a.city;
-    $('rev-fact').textContent = a.fact;
 
     // Show every photo of this airport now, with credits.
     r.shown = r.photos.length;
@@ -201,13 +187,11 @@
       ol.appendChild(li);
     });
 
-    $('btn-next').textContent = game.i + 1 < ROUNDS ? 'Next round' : 'See my score';
+    $('btn-next').textContent = game.i + 1 < ROUNDS ? 'Next airport' : 'Finish';
     $('question').hidden = true;
     $('answer').hidden = false;
     $('verdict').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-
-  function bump(el) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
 
   function next() {
     game.i++;
@@ -215,33 +199,15 @@
   }
 
   function endGame() {
-    save.games++;
-    if (game.score > save.best) save.best = game.score;
-    persist();
-    var max = ROUNDS * POINTS[0];
-    $('end-score').textContent = game.score;
-    $('end-correct').textContent = game.correct + '/' + ROUNDS;
-    $('end-streak').textContent = save.streak;
-    $('end-best').textContent = save.best + '/' + max;
-    var s = game.score;
-    $('end-msg').textContent =
-      s === max ? 'Perfect flight, Captain! Greased every landing.' :
-      s >= 12 ? 'Smooth landing. You know your airports.' :
-      s >= 8 ? 'On time and on course. Nice flying.' :
-      s >= 4 ? 'A few bumps, but you made it to the gate.' :
-      'Bit of a go-around. Ready for another try?';
     var ul = $('end-list');
     ul.innerHTML = '';
     game.log.forEach(function (g) {
       var li = document.createElement('li');
       var m = document.createElement('span');
-      m.className = g.right ? 'ok' : 'no';
-      m.textContent = g.right ? '✔' : '✘';
+      m.className = 'ok'; m.textContent = '✔';
       var n = document.createElement('span');
       n.textContent = g.airport.code + ' · ' + g.airport.name;
-      var p = document.createElement('span');
-      p.className = 'pts'; p.textContent = '+' + g.pts;
-      li.appendChild(m); li.appendChild(n); li.appendChild(p);
+      li.appendChild(m); li.appendChild(n);
       ul.appendChild(li);
     });
     flaps();

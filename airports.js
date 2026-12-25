@@ -11,7 +11,6 @@
     name     full airport name
     city     city and country
     region   used to pick tricky wrong answers (airports in the same region)
-    fact     one fun fact, shown after he answers
     photos   file    path to the picture, e.g. "photos/family-MEM-1.jpg"
              kind    short label shown on the photo, e.g. "Control tower"
              credit  who took it (for your own photos: "Family photo")
@@ -20,7 +19,7 @@
              shows   optional note on what the photo shows (only used on review.html)
 
   Check that the airport's name or code cannot be read in the photo.
-  Open review.html to see every photo and fact in one page.
+  Open review.html to see every photo in one page.
 */
 window.AIRPORTS = [
   {
@@ -28,7 +27,6 @@ window.AIRPORTS = [
     name: "Memphis International Airport",
     city: "Memphis, Tennessee, USA",
     region: "North America",
-    fact: "This is the FedEx SuperHub. FedEx runs close to 400 flights a day here, mostly at night, which makes Memphis the busiest cargo airport in the Western Hemisphere. In 2026 it was officially renamed for FedEx founder Frederick W. Smith.",
     photos: [
       { file: "photos/MEM-p00.jpg", kind: "Seen from above",
         credit: "U.S. Geological Survey", license: "Public domain",
@@ -50,7 +48,6 @@ window.AIRPORTS = [
     name: "San Diego International Airport",
     city: "San Diego, California, USA",
     region: "North America",
-    fact: "It is the busiest single-runway airport in the United States. The Spirit of St. Louis was built next door for Charles Lindbergh's 1927 flight across the Atlantic, and the landing approach skims past the downtown skyscrapers.",
     photos: [
       { file: "photos/SAN-p00.jpg", kind: "Runway view",
         credit: "Moshimoxh", license: "CC BY-SA 4.0",
@@ -72,7 +69,6 @@ window.AIRPORTS = [
     name: "Ted Stevens Anchorage International Airport",
     city: "Anchorage, Alaska, USA",
     region: "North America",
-    fact: "Cargo jets flying between Asia and the lower 48 states stop here to refuel, so they can carry less fuel and more freight. That makes Anchorage one of the busiest cargo airports in the world, and a FedEx hub.",
     photos: [
       { file: "photos/ANC-p00.jpg", kind: "Aerial view",
         credit: "Frank K.", license: "CC BY 2.0",
@@ -93,7 +89,6 @@ window.AIRPORTS = [
     name: "Indianapolis International Airport",
     city: "Indianapolis, Indiana, USA",
     region: "North America",
-    fact: "Home to the second-largest FedEx Express hub in the world. Only the Memphis SuperHub moves more cargo.",
     photos: [
       { file: "photos/IND-p06.jpg", kind: "Aerial view",
         credit: "AVA Navigate", license: "CC BY 4.0",
@@ -114,7 +109,6 @@ window.AIRPORTS = [
     name: "Los Angeles International Airport",
     city: "Los Angeles, California, USA",
     region: "North America",
-    fact: "The X does not stand for anything. The airport's code was just 'LA' until 1947, when codes grew to three letters and an X was added.",
     photos: [
       { file: "photos/LAX-p00.jpg", kind: "Aerial view",
         credit: "Don Ramey Logan", license: "CC BY-SA 4.0",
@@ -135,7 +129,6 @@ window.AIRPORTS = [
     name: "John F. Kennedy International Airport",
     city: "New York City, USA",
     region: "North America",
-    fact: "It opened in 1948 and everyone called it Idlewild, after the golf course it replaced. It was renamed on December 24, 1963, a month after President Kennedy was killed.",
     photos: [
       { file: "photos/JFK-p00.jpg", kind: "Aerial view",
         credit: "KenzieAbraham", license: "CC BY-SA 4.0",
@@ -156,7 +149,6 @@ window.AIRPORTS = [
     name: "Denver International Airport",
     city: "Denver, Colorado, USA",
     region: "North America",
-    fact: "Runway 16R/34L is 16,000 feet long, the longest public-use runway in North America. The white tent roof is meant to look like the snowy Rocky Mountains.",
     photos: [
       { file: "photos/DEN-p00.jpg", kind: "Aerial view",
         credit: "Murphpics", license: "CC BY-SA 4.0",
@@ -177,7 +169,6 @@ window.AIRPORTS = [
     name: "Daniel K. Inouye International Airport",
     city: "Honolulu, Hawaii, USA",
     region: "North America",
-    fact: "Its Reef Runway (8R/26L) was the world's first major runway built entirely offshore.",
     photos: [
       { file: "photos/HNL-p00.jpg", kind: "Aerial view",
         credit: "Coolcaesar", license: "CC BY 4.0",
@@ -198,7 +189,6 @@ window.AIRPORTS = [
     name: "Guangzhou Baiyun International Airport",
     city: "Guangzhou, China",
     region: "East Asia",
-    fact: "FedEx moved its Asia-Pacific hub here from Subic Bay in the Philippines. The first flight in was a FedEx MD-11.",
     photos: [
       { file: "photos/CAN-p01.jpg", kind: "Seen from space",
         credit: "NASA (cropped)", license: "Public domain",
@@ -220,7 +210,6 @@ window.AIRPORTS = [
     name: "Kansai International Airport",
     city: "Osaka, Japan",
     region: "East Asia",
-    fact: "The whole airport sits on a man-made island in Osaka Bay. Terminal 1, designed by Renzo Piano, is 1.7 km from end to end, the longest airport terminal in the world. FedEx has its North Pacific hub here.",
     photos: [
       { file: "photos/KIX-p00.jpg", kind: "Aerial view",
         credit: "Ankou1192", license: "CC BY-SA 4.0",
@@ -241,7 +230,6 @@ window.AIRPORTS = [
     name: "Narita International Airport",
     city: "Tokyo (Narita), Japan",
     region: "East Asia",
-    fact: "Local farmers fought the airport so hard that its second runway did not open until 2002, 24 years after the airport itself.",
     photos: [
       { file: "photos/NRT-p04.jpg", kind: "Aerial view",
         credit: "PSnyan", license: "CC BY-SA 3.0",
@@ -262,7 +250,6 @@ window.AIRPORTS = [
     name: "Hong Kong International Airport",
     city: "Hong Kong",
     region: "East Asia",
-    fact: "Building it on the island of Chek Lap Kok added nearly 1% to Hong Kong's land area. It replaced Kai Tak in 1998 and is the world's busiest cargo airport.",
     photos: [
       { file: "photos/HKG-p01.jpg", kind: "Aerial view",
         credit: "Wylkie Chan", license: "CC BY-SA 3.0",
@@ -283,7 +270,6 @@ window.AIRPORTS = [
     name: "Singapore Changi Airport",
     city: "Singapore",
     region: "South Asia, Gulf and Pacific",
-    fact: "The Rain Vortex inside Jewel is the tallest indoor waterfall in the world at 40 metres, falling seven storeys.",
     photos: [
       { file: "photos/SIN-p08.jpg", kind: "Aerial view",
         credit: "Pulkitsangal.", license: "CC BY 3.0",
@@ -304,7 +290,6 @@ window.AIRPORTS = [
     name: "Incheon International Airport",
     city: "Seoul (Incheon), South Korea",
     region: "East Asia",
-    fact: "It stands on land reclaimed from the sea between two islands, Yeongjong and Yongyu, which joined them into one.",
     photos: [
       { file: "photos/ICN-p00.jpg", kind: "Aerial view",
         credit: "Simply Aviation", license: "CC BY-SA 4.0",
@@ -325,7 +310,6 @@ window.AIRPORTS = [
     name: "Taiwan Taoyuan International Airport",
     city: "Taipei (Taoyuan), Taiwan",
     region: "East Asia",
-    fact: "It opened in 1979 as Chiang Kai-shek International Airport and kept that name until 2006.",
     photos: [
       { file: "photos/TPE-p01.jpg", kind: "Aerial view",
         credit: "Railway Bureau, MOTC (Taiwan)", license: "Attribution",
@@ -346,7 +330,6 @@ window.AIRPORTS = [
     name: "Shanghai Pudong International Airport",
     city: "Shanghai, China",
     region: "East Asia",
-    fact: "You can ride to the city on the Shanghai maglev, a train that floats on magnets instead of rolling on wheels.",
     photos: [
       { file: "photos/PVG-p00.jpg", kind: "Aerial view",
         credit: "Yuezhi_Huang", license: "CC BY-SA 4.0",
@@ -367,7 +350,6 @@ window.AIRPORTS = [
     name: "Beijing Capital International Airport",
     city: "Beijing, China",
     region: "East Asia",
-    fact: "Terminal 3, opened for the 2008 Olympics, was the largest airport terminal in the world built in a single phase: 986,000 square metres of floor.",
     photos: [
       { file: "photos/PEK-p02.jpg", kind: "Aerial view",
         credit: "shimin", license: "GFDL 1.2",
@@ -390,7 +372,6 @@ window.AIRPORTS = [
     name: "Suvarnabhumi Airport",
     city: "Bangkok, Thailand",
     region: "South Asia, Gulf and Pacific",
-    fact: "Its 132-metre control tower was the tallest free-standing control tower in the world from 2006 to 2014.",
     photos: [
       { file: "photos/BKK-p00.jpg", kind: "Aerial view",
         credit: "Don Ramey Logan", license: "CC BY 4.0",
@@ -411,7 +392,6 @@ window.AIRPORTS = [
     name: "Kuala Lumpur International Airport",
     city: "Kuala Lumpur, Malaysia",
     region: "South Asia, Gulf and Pacific",
-    fact: "There is a patch of real Malaysian rainforest growing in the middle of the satellite terminal.",
     photos: [
       { file: "photos/KUL-p00.jpg", kind: "Aerial view",
         credit: "Yu Chu Chin", license: "CC BY-SA 4.0",
@@ -432,7 +412,6 @@ window.AIRPORTS = [
     name: "Indira Gandhi International Airport",
     city: "Delhi, India",
     region: "South Asia, Gulf and Pacific",
-    fact: "The giant hands on the wall of Terminal 3 are hasta mudras, hand gestures from Indian classical dance and yoga.",
     photos: [
       { file: "photos/DEL-p02.jpg", kind: "Runway at night",
         credit: "Pranorup", license: "CC BY-SA 4.0",
@@ -454,7 +433,6 @@ window.AIRPORTS = [
     name: "Dubai International Airport",
     city: "Dubai, United Arab Emirates",
     region: "South Asia, Gulf and Pacific",
-    fact: "When Terminal 3 opened it was the largest building in the world by floor space, at over 1.7 million square metres.",
     photos: [
       { file: "photos/DXB-p00.jpg", kind: "Aerial view",
         credit: "Umair Shaikh", license: "CC BY-SA 2.0",
@@ -476,7 +454,6 @@ window.AIRPORTS = [
     name: "Paris Charles de Gaulle Airport",
     city: "Paris, France",
     region: "Europe",
-    fact: "Terminal 1, opened in 1974, is a round building designed by Paul Andreu with satellites around it. Charles de Gaulle is also a FedEx Express hub.",
     photos: [
       { file: "photos/CDG-p00.jpg", kind: "Aerial view",
         credit: "Eric Salard", license: "CC BY-SA 2.0",
@@ -497,7 +474,6 @@ window.AIRPORTS = [
     name: "Cologne Bonn Airport",
     city: "Cologne, Germany",
     region: "Europe",
-    fact: "It is named after Konrad Adenauer, West Germany's first post-war chancellor, who was born in Cologne. Both FedEx and UPS have hubs here.",
     photos: [
       { file: "photos/CGN-p00.jpg", kind: "Aerial view",
         credit: "Flughafen Köln/Bonn GmbH", license: "CC BY-SA 4.0",
@@ -518,7 +494,6 @@ window.AIRPORTS = [
     name: "Heathrow Airport",
     city: "London, United Kingdom",
     region: "Europe",
-    fact: "It began in 1929 as a small private airfield called the Great West Aerodrome, and opened as London's civil airport in 1946.",
     photos: [
       { file: "photos/LHR-p05.jpg", kind: "Aerial view",
         credit: "Panhard", license: "CC BY 2.5",
@@ -541,7 +516,6 @@ window.AIRPORTS = [
     name: "Frankfurt Airport",
     city: "Frankfurt, Germany",
     region: "Europe",
-    fact: "It has its own long-distance railway station, so high-speed ICE trains stop right at the airport.",
     photos: [
       { file: "photos/FRA-p02.jpg", kind: "Aerial view",
         credit: "Arne Müseler", license: "CC BY-SA 3.0 de",
@@ -562,7 +536,6 @@ window.AIRPORTS = [
     name: "Sydney Kingsford Smith Airport",
     city: "Sydney, Australia",
     region: "South Asia, Gulf and Pacific",
-    fact: "Flying here since 1920, it is one of the oldest airports in the world still in use. No take-offs or landings are allowed between 11 pm and 6 am.",
     photos: [
       { file: "photos/SYD-p00.jpg", kind: "Aerial view",
         credit: "Andrew Harvey", license: "CC BY 2.0",
