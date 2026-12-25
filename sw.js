@@ -1,5 +1,5 @@
 /* Offline support. Bump VERSION when you change the game files. */
-var VERSION = 'v4';
+var VERSION = 'v5';
 var SHELL = 'gta-shell-' + VERSION;
 var PHOTOS = 'gta-photos-2';
 var FILES = ['./', 'index.html', 'style.css', 'game.js', 'airports.js', 'manifest.webmanifest', 'icons/icon-192.png'];
@@ -39,7 +39,8 @@ self.addEventListener('fetch', function (e) {
     }));
   } else {
     // Game files: try the network first so updates show up, fall back to the saved copy.
-    e.respondWith(fetch(req).then(function (res) {
+    // 'no-cache' makes the browser check with the server instead of trusting its own old copy.
+    e.respondWith(fetch(req.url, { cache: 'no-cache' }).then(function (res) {
       if (res.ok) { var copy = res.clone(); caches.open(SHELL).then(function (c) { c.put(req, copy); }); }
       return res;
     }).catch(function () { return caches.match(req, { ignoreSearch: true }); }));
