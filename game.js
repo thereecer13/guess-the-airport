@@ -43,7 +43,6 @@
   }
 
   function renderStart() {
-    $('how-total').textContent = TOTAL;
     $('btn-start').textContent = remaining().length < TOTAL ? 'Continue flight' : 'Start flight';
     flaps();
     show('start');
