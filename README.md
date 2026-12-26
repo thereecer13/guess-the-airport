@@ -25,7 +25,7 @@ A photo quiz for phones. One photo, four airports, five rounds.
 
 ## How it plays
 
-There is no score. One flight goes through every airport once, in random order. Progress is saved on the phone, so he can stop and continue later. A wrong guess is crossed out and he keeps guessing until he gets it. He can show a second and third photo at any time.
+There is no score. One flight goes through every airport once, in random order. Progress is saved on the phone, so he can stop and continue later. A wrong guess is crossed out and he keeps guessing; the end screen shows how many he got right on the first try. A wrong guess is crossed out and he keeps guessing until he gets it. He can show a second and third photo at any time.
 
 ## Photo credits
 

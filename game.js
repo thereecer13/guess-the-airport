@@ -11,8 +11,8 @@
   var game = null;
 
   function load() {
-    try { return Object.assign({ seen: [] }, JSON.parse(localStorage.getItem(STORE)) || {}); }
-    catch (e) { return { seen: [] }; }
+    try { return Object.assign({ seen: [], missed: [] }, JSON.parse(localStorage.getItem(STORE)) || {}); }
+    catch (e) { return { seen: [], missed: [] }; }
   }
   function persist() { try { localStorage.setItem(STORE, JSON.stringify(save)); } catch (e) {} }
 
@@ -73,6 +73,7 @@
 
   function startOver() {
     save.seen = [];
+    save.missed = [];
     persist();
     startGame();
   }
@@ -153,6 +154,8 @@
     if (code !== a.code) {
       btn.disabled = true;
       btn.classList.add('wrong');
+      // Remember the miss right away, so it still counts if he leaves and comes back.
+      if (save.missed.indexOf(a.code) < 0) { save.missed.push(a.code); persist(); }
       var t = $('try-again');
       t.textContent = '✘ Not ' + code + '. Have another guess.';
       t.hidden = false;
@@ -203,12 +206,15 @@
   function endGame() {
     var ul = $('end-list');
     ul.innerHTML = '';
+    var first = save.seen.filter(function (c) { return save.missed.indexOf(c) < 0; }).length;
+    $('score-num').textContent = first + ' of ' + save.seen.length;
     save.seen.forEach(function (code) {
       var ap = ALL.filter(function (x) { return x.code === code; })[0];
       if (!ap) return;
       var li = document.createElement('li');
       var m = document.createElement('span');
-      m.className = 'ok'; m.textContent = '✔';
+      var hit = save.missed.indexOf(code) < 0;
+      m.className = hit ? 'ok' : 'no'; m.textContent = hit ? '✔' : '✘';
       var n = document.createElement('span');
       n.textContent = ap.code + ' · ' + ap.name;
       li.appendChild(m); li.appendChild(n);
